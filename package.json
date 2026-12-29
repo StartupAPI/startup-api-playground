@@ -12,7 +12,7 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@startup-api/cloudflare": "^0.7.0"
+    "@startup-api/cloudflare": "^0.14.2"
   },
   "devDependencies": {
     "wrangler": "^4.60.0"
