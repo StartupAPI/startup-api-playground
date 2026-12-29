@@ -78,12 +78,12 @@ Admins pass the `/app/` login rule, but feature rules like `/beta/` apply to the
 
 | Where | What you should see |
 | --- | --- |
-| `/` (logged out) | `X-StartupAPI-Features: reports`. Only the rolled-out feature, and no storage reads happen. |
-| `/` (logged in) | `X-StartupAPI-Features` lists the features enabled for you. Sending your own `X-StartupAPI-Features` header doesn't change it. |
+| `/` (logged out) | An empty `X-StartupAPI-Features`. The header lists only what differs from each feature's rollout state, and Reports is rolled out to everyone. No storage reads happen. |
+| `/` (logged in) | `X-StartupAPI-Features` lists the features that are on for you without being rolled out to everyone (`beta`, `pro_reports`). Sending your own `X-StartupAPI-Features` header doesn't change it. |
 | `/users/admin/` → Features | Status labels: `all users` for Reports, `off` for Legacy export, `down` for Chat, `on` for Pro reports and Beta. Override counts for users and accounts. |
 | Admin → account → Edit → plan Pro, then **Features** | Pro reports is checked and locked: "Enabled by subscription plan: Pro". `/reports/` shows the pro content for that account's members. |
 | Admin → account → **Features** → check Beta → **Update features** | Members of that account can open `/beta/`; others get 403. On a member's own Features dialog, Beta shows "Enabled in accounts: …" but stays unchecked. |
-| `/users/api/me` | A `features` list for the logged-in user. |
+| `/users/api/me` | The full `features` list for the logged-in user, `reports` included. |
 
 ### Access policy
 

@@ -2,8 +2,8 @@
  * `npm run dev`: run the playground locally.
  *
  * 0. Create `.dev.vars` from `.dev.vars.example` with a random SESSION_SECRET when it's missing,
- *    and stop when SESSION_SECRET is empty. Without it the worker doesn't proxy at all and only
- *    serves the framework's landing page.
+ *    and stop when SESSION_SECRET is empty. Without it the worker answers every path with a
+ *    "not fully configured" page (status 500).
  * 1. Warn when `@startup-api/cloudflare` is the published package instead of an `npm link` to a
  *    local checkout (see README.md).
  * 2. Re-sync the framework's static assets (`public/users/**`) from that package, so edits to the
